@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Reynald Koswanto — Personal Dossier &amp; Portfolio</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
 
   <!-- Editorial Typography: Instrument Serif, Space Mono, Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -860,12 +861,46 @@
       background: #ECE8DD;
     }
 
-    .browser-dots { display: flex; gap: 4px; }
+    .browser-dots { display: flex; flex: 0 0 auto; gap: 4px; }
     .browser-dots span {
       width: 6px;
       height: 6px;
       border: 1px solid var(--ink);
       display: inline-block;
+    }
+
+    .browser-domain {
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow: hidden;
+      color: var(--ink);
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .domain-logo {
+      width: 12px;
+      height: 12px;
+      flex: 0 0 12px;
+      display: inline-grid;
+      place-items: center;
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: var(--paper);
+      font-family: var(--font-mono);
+      font-size: 6.5px;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .domain-logo.simplify-logo {
+      border-radius: 50%;
+      background: var(--sage);
+      font-family: var(--font-serif);
+      font-size: 8px;
+      font-style: italic;
     }
 
     .shot-delete-btn {
@@ -2049,9 +2084,10 @@
       {
         id: 'banking-analytics',
         meta: 'Prototype • FinTech Analytics',
-        title: 'Banking Analytics Dashboard',
-        domain: 'horizon-analytics.local',
-        description: 'Tutorial-adapted prototype integrating Plaid API\'s test environment to display balances, transaction histories, and Chart.js breakdowns of monthly spending and income.',
+        title: 'RKBank',
+        domain: 'rk-bank.vercel.app',
+        liveUrl: 'https://rk-bank.vercel.app/sign-in',
+        description: 'A full-stack banking prototype with secure sign-in and sign-up flows, account balances, transaction history, payment transfers, and financial data visualizations.',
         stack: ['Next.js', 'TypeScript', 'Plaid API', 'Chart.js', 'Tailwind CSS'],
         shots: [
           { id: 'ba-1', label: 'Dashboard Overview & Balance', src: 'Bank web 1.png' },
@@ -2070,6 +2106,20 @@
           { id: 'np-1', label: 'Public Homepage & Headlines', src: 'News web 1.png' },
           { id: 'np-2', label: 'Admin Article Manager', src: 'News web 2.png' },
           { id: 'np-3', label: 'Edit Article Form & Image Upload', src: 'News web 3.png' }
+        ]
+      },
+      {
+        id: 'simplify-first-project',
+        meta: 'First Web Project • Service Website',
+        title: 'Simplify',
+        domain: '1st-every-website-project.vercel.app',
+        liveUrl: 'https://1st-every-website-project.vercel.app/finalproject.html',
+        description: 'My first web project: a responsive service website for Simplify, presenting academic assistance, business and creative projects, data and IT solutions, personal assistance, testimonials, newsletter signup, and contact details.',
+        stack: ['HTML', 'CSS', 'JavaScript'],
+        shots: [
+          { id: 'sp-1', label: 'Homepage & Introduction', src: 'simplify 1.png' },
+          { id: 'sp-2', label: 'Testimonials & Services', src: 'simplify 2.png' },
+          { id: 'sp-3', label: 'Contact & Support', src: 'simplify 3.png' }
         ]
       }
     ];
@@ -2288,6 +2338,11 @@
               <div class="case-meta">${proj.meta}</div>
               <h3 class="case-title">${proj.title}</h3>
             </div>
+            ${proj.liveUrl ? `
+              <a class="btn-ghost" href="${proj.liveUrl}" target="_blank" rel="noopener noreferrer">
+                Visit Live Website
+              </a>
+            ` : ''}
           </div>
           <p class="case-desc">${proj.description}</p>
           <div class="stack-list">
@@ -2298,7 +2353,15 @@
               <div class="browser-frame">
                 <div class="browser-bar">
                   <div class="browser-dots"><span></span><span></span><span></span></div>
-                  <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${shot.label}</span>
+                  <span class="browser-domain">
+                    ${(() => {
+                      const domain = proj.domain || '';
+                      const logo = proj.logo || (domain.includes('rk-bank') ? 'RK' : domain.includes('1st-every') ? 'S' : '');
+                      const logoClass = proj.logoClass || (domain.includes('1st-every') ? 'simplify-logo' : '');
+                      return logo ? `<span class="domain-logo ${logoClass}" aria-hidden="true">${logo}</span>` : '';
+                    })()}
+                    ${proj.domain || shot.label}
+                  </span>
                   <button type="button" class="shot-delete-btn" data-del-shot="${proj.id}::${shot.id}">&times;</button>
                 </div>
                 <div class="photo-slot wide" data-proj-shot="${proj.id}::${sIdx}">
